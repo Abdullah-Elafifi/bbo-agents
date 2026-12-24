@@ -25,3 +25,13 @@ jobs:
           key: yahpo-${{ hashFiles('src/bbo_agents/benchmarks.py') }}
       - run: bbo download
       - run: pytest -q
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t bbo-agents .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8000:8000 bbo-agents
+          curl --retry 15 --retry-delay 1 --retry-all-errors -fsS localhost:8000/health
