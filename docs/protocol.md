@@ -29,8 +29,11 @@ labels) make the first 5 proposals and hands over to the GP.
   using YAHPO Gym surrogates. Drawn at random among tasks where the best known score exceeds the
   median random score by at least 0.02.
 - **Budget:** 25 evaluations, of which 5 are a shared scrambled Sobol design. 3 seeds.
-- **Model:** Qwen3-4B, Q4_K_M, thinking disabled, temperature 0.7, JSON-schema constrained output.
-- **Unusable replies** are replaced by a random point and count towards the budget.
+- **Model:** Qwen3-4B, Q4_K_M, thinking disabled, JSON-schema constrained output. The model writes a
+  one-sentence plan, then a configuration. Temperature starts at 0.7. A repeated configuration is
+  rejected and the model is asked again, up to 3 times, with the temperature raised by 0.2 each time.
+- **Unusable replies** after all retries are replaced by a random point. A configuration that is still
+  a repeat after all retries is evaluated again. Both count towards the budget.
 
 ## Outcome
 
@@ -60,4 +63,11 @@ Everything else is exploratory.
 
 ## Changes
 
-None.
+Before the study, from pilots on three datasets that are not study tasks:
+
+- A first version of the agent had no plan and no retries. It repeated an earlier configuration in 24
+  of 32 proposals. Retries and the plan were added so that the comparison would not rest on a weak
+  agent. In a pilot of 36 proposals, 5 were still repeats.
+
+The random, GP, TPE and CMA-ES runs were finished before this change and do not depend on it. No agent
+had been run on a study task at that point.
