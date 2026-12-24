@@ -14,4 +14,4 @@ if [ ! -f "$MODEL" ]; then
 fi
 
 exec "$SERVER" -m "$MODEL" --alias qwen3-4b --host 127.0.0.1 --port "${PORT:-8080}" \
-  -ngl 99 -np "${SLOTS:-4}" -c "${CONTEXT:-10240}" "$@"
+  -ngl 99 -np "${SLOTS:-2}" -c "${CONTEXT:-8192}" -ub 256 -fa on -ctk q8_0 -ctv q8_0 "$@"
