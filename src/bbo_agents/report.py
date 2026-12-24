@@ -117,6 +117,7 @@ def agent_health(records: list[dict[str, Any]]) -> pd.DataFrame:
                     "duplicate": bool(m.get("duplicate")),
                     "clipped": m.get("clipped", 0) > 0,
                     "invalid": "invalid" in m,
+                    "retries": m.get("retries", 0),
                 }
                 for m in r["meta"]
             ]
@@ -124,11 +125,15 @@ def agent_health(records: list[dict[str, Any]]) -> pd.DataFrame:
 
 
 def markdown(df: pd.DataFrame, digits: int = 3) -> str:
-    def cell(v: Any) -> str:
+    def cell(name: str, v: Any) -> str:
+        if name in ("p", "p_holm") and v < 0.001:
+            return "<0.001"
         return f"{v:.{digits}f}" if isinstance(v, float) else str(v)
 
     lines = ["| " + " | ".join(map(str, df.columns)) + " |", "|" + "---|" * len(df.columns)]
-    lines += ["| " + " | ".join(cell(v) for v in row) + " |" for row in df.itertuples(index=False)]
+    lines += [
+        "| " + " | ".join(map(cell, df.columns, row)) + " |" for row in df.itertuples(index=False)
+    ]
     return "\n".join(lines)
 
 
@@ -163,7 +168,7 @@ def build(results: Path) -> str:
                 tested.append(res)
             sections += [f"## {title}: {metric} regret", markdown(res, 4)]
     if any(m in AGENTS for m in have):
-        sections += ["## Agent behaviour (share of proposals)"]
+        sections += ["## Agent behaviour (share of proposals, mean retries)"]
         sections += [markdown(agent_health(records).reset_index())]
     if set(have) == set(METHODS):
         curves(table, figures / "regret_curves.png")
