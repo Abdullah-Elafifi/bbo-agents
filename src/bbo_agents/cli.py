@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="run missing jobs")
     run.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
     run.add_argument("--workers", type=int, default=4)
+    sub.add_parser("report", help="write tables and figures")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -37,4 +38,8 @@ def main(argv: list[str] | None = None) -> int:
         if failed:
             print(f"{failed} jobs failed, rerun to retry them", file=sys.stderr)
             return 1
+    elif args.cmd == "report":
+        from .report import build
+
+        print(build(args.results))
     return 0
