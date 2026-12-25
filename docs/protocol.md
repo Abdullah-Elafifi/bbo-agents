@@ -71,3 +71,8 @@ Before the study, from pilots on three datasets that are not study tasks:
 
 The random, GP, TPE and CMA-ES runs were finished before this change and do not depend on it. No agent
 had been run on a study task at that point.
+
+During the study:
+
+- 2026-12-25: descriptive means for seed 0 (all 24 tasks, all methods) were looked at while seed 1 was
+  running. No tests were run, and the design, sample size and analysis stay as planned.
