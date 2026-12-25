@@ -8,11 +8,13 @@ against standard optimizers.
 better with no names at all, and lost to random search in all three cases. A Gaussian process (GP) was
 the best method.
 
-![Results](docs/figures/results.png)
+![Results](docs/figures/search.png)
 
-**a**, Best-so-far regret averaged over 24 tasks. **b**, Difference from random search in regret averaged
-over evaluations 6 to 25. Dots are tasks (mean of 3 seeds), diamonds are means and bars are 95% bootstrap
-intervals. Hidden and scrambled names are the anonymous and permuted conditions below.
+**a**, One SVM task (OpenML 42, seed 0) searched by three methods. Shading is surrogate accuracy at the
+best tolerance found, and all points are projected onto that slice. Dot area is the number of times a
+configuration was proposed. **b**, Best-so-far regret averaged over 24 tasks. **c**, Difference from random
+search in regret averaged over evaluations 6 to 25. Dots are tasks (mean of 3 seeds), diamonds are means
+and bars are 95% bootstrap intervals.
 
 ## Results
 
