@@ -76,3 +76,8 @@ During the study:
 
 - 2026-12-25: descriptive means for seed 0 (all 24 tasks, all methods) were looked at while seed 1 was
   running. No tests were run, and the design, sample size and analysis stay as planned.
+
+After the study:
+
+- `llm-true` vs `llm-permuted` was added once the results were known, because the two had nearly equal
+  means. It is reported as post hoc and is not part of either Holm family.

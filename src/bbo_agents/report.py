@@ -14,7 +14,7 @@ import pandas as pd
 
 from .runner import AGENTS, METHODS, N_INIT, read_results
 from .stats import compare, regret_table, summarize
-from .study import PRIMARY, SECONDARY, load_tasks
+from .study import POST_HOC, PRIMARY, SECONDARY, load_tasks
 
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 NAMES = {
@@ -156,7 +156,11 @@ def build(results: Path) -> str:
         "Regret: 0 is the best known score, 1 is a median random configuration.",
     ]
     sections += ["## Leaderboard", markdown(board)]
-    families = {"Primary comparisons": PRIMARY, "Exploratory comparisons": SECONDARY}
+    families = {
+        "Primary comparisons": PRIMARY,
+        "Exploratory comparisons": SECONDARY,
+        "Post hoc comparison": POST_HOC,
+    }
     tested = []
     for title, pairs in families.items():
         usable = [p for p in pairs if set(p) <= set(have)]

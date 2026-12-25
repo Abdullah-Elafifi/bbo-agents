@@ -28,6 +28,7 @@ SECONDARY = (
     ("llm-gp", "gp"),
     ("llm-gp", "llm-true"),
 )
+POST_HOC = (("llm-true", "llm-permuted"),)  # added after seeing the results
 
 
 def reference(task: Task, n: int = 2**14, rounds: int = 8) -> dict[str, float]:
