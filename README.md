@@ -8,7 +8,11 @@ against standard optimizers.
 better with no names at all, and lost to random search in all three cases. A Gaussian process (GP) was
 the best method.
 
-![Regret curves](results/figures/regret_curves.png)
+![Results](docs/figures/results.png)
+
+**a**, Best-so-far regret averaged over 24 tasks. **b**, Difference from random search in regret averaged
+over evaluations 6 to 25. Dots are tasks (mean of 3 seeds), diamonds are means and bars are 95% bootstrap
+intervals. Hidden and scrambled names are the anonymous and permuted conditions below.
 
 ## Results
 
